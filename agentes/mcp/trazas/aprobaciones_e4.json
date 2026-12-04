@@ -1,0 +1,13 @@
+[
+  {
+    "paso": 4,
+    "accion": "registrar_solicitud",
+    "args": {
+      "usuario_id": "V01",
+      "distrito": "Yanahuara",
+      "material": "PLASTICO",
+      "peso_kg": 5
+    },
+    "aprobado": true
+  }
+]
