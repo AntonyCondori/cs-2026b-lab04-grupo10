@@ -1,0 +1,11 @@
+{
+  "servers": {
+    "ecorecicla-aqp": {
+      "type": "stdio",
+      "command": "${workspaceFolder}/.venv-mcp/bin/python",
+      "args": [
+        "${workspaceFolder}/agentes/mcp/servidor_mcp/ecorecicla_aqp_mcp.py"
+      ]
+    }
+  }
+}
