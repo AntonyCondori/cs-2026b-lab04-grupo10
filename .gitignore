@@ -7,3 +7,4 @@ __pycache__/
 docs/architecture/c4/.structurizr/
 docs/architecture/c4/workspace.json
 .venv-mcp/
+.coverage

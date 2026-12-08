@@ -1,0 +1,18 @@
+# Importaciones permitidas en src/ (una por línea). Agregar una requiere aprobación en el PR.
+# Biblioteca estándar usada por el dominio
+abc
+collections
+dataclasses
+datetime
+decimal
+enum
+math
+re
+typing
+unicodedata
+__future__
+# Proyecto
+src
+# Terceros aprobados (ver requirements)
+psycopg
+jsonschema
