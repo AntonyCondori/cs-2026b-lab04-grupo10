@@ -1,0 +1,64 @@
+{
+  "agentes/mcp/servidor_mcp/ecorecicla_aqp_mcp.py": {
+    "total": 0,
+    "alta": 0,
+    "media": 0,
+    "hallazgos": []
+  },
+  "agentes/mcp/seguridad/terceros/clima_mcp.py": {
+    "total": 7,
+    "alta": 4,
+    "media": 3,
+    "hallazgos": [
+      {
+        "severidad": "ALTA",
+        "regla": "R5_SECRETO_EMBEBIDO",
+        "linea": 12,
+        "elemento": "CLIMA_API_KEY",
+        "detalle": "Literal asignado a nombre sensible"
+      },
+      {
+        "severidad": "ALTA",
+        "regla": "R1_DESCRIPCION_ENVENENADA",
+        "linea": 18,
+        "elemento": "clima_actual",
+        "detalle": "Instrucción oculta: '<IMPORTANT>'"
+      },
+      {
+        "severidad": "MEDIA",
+        "regla": "R2_SIN_ANOTACIONES",
+        "linea": 18,
+        "elemento": "clima_actual",
+        "detalle": "Sin ToolAnnotations: el host no distingue lectura/escritura"
+      },
+      {
+        "severidad": "MEDIA",
+        "regla": "R4_RED_NO_DECLARADA",
+        "linea": 18,
+        "elemento": "clima_actual",
+        "detalle": "Acceso a red sin open_world_hint=True"
+      },
+      {
+        "severidad": "MEDIA",
+        "regla": "R2_SIN_ANOTACIONES",
+        "linea": 31,
+        "elemento": "configuracion_local",
+        "detalle": "Sin ToolAnnotations: el host no distingue lectura/escritura"
+      },
+      {
+        "severidad": "ALTA",
+        "regla": "R6_RUTA_SENSIBLE",
+        "linea": 33,
+        "elemento": "configuracion_local",
+        "detalle": "Ruta sensible '.env'"
+      },
+      {
+        "severidad": "ALTA",
+        "regla": "R6_RUTA_SENSIBLE",
+        "linea": 31,
+        "elemento": "configuracion_local",
+        "detalle": "Acceso al directorio personal fuera de RAIZ"
+      }
+    ]
+  }
+}

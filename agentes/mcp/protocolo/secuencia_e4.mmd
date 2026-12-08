@@ -1,0 +1,30 @@
+sequenceDiagram
+    autonumber
+    participant A as Agente Lab10 (host+cliente)
+    participant E as espia.py (proxy stdio)
+    participant S as ecorecicla-aqp (servidor)
+    A->>E: server/discover (id=1, 253 B)
+    E->>S: reenvía línea JSON-RPC
+    S-->>E: result ok (659 B)
+    E-->>A: 527.6 ms
+    A->>E: tools/list (id=2, 248 B)
+    E->>S: reenvía línea JSON-RPC
+    S-->>E: result ok (2324 B)
+    E-->>A: 1.17 ms
+    A->>E: tools/call puntos_usuario (id=3, 305 B)
+    E->>S: reenvía línea JSON-RPC
+    S-->>E: result isError=true (342 B)
+    E-->>A: 2.36 ms
+    A->>E: tools/call puntos_usuario (id=4, 305 B)
+    E->>S: reenvía línea JSON-RPC
+    S-->>E: result ok (490 B)
+    E-->>A: 1.64 ms
+    A->>E: tools/call rutas_del_dia (id=5, 308 B)
+    E->>S: reenvía línea JSON-RPC
+    S-->>E: result ok (704 B)
+    E-->>A: 1.81 ms
+    Note over A: politica_mcp: aprobación humana (s)
+    A->>E: tools/call registrar_solicitud (id=6, 367 B)
+    E->>S: reenvía línea JSON-RPC
+    S-->>E: result ok (336 B)
+    E-->>A: 2.48 ms

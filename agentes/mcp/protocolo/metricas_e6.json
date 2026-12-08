@@ -1,0 +1,100 @@
+{
+  "metodo_tokens": "ceil(caracteres JSON / 4) por mensaje (aproximación, no tokenizador real)",
+  "mensajes_jsonrpc": 12,
+  "solicitudes": [
+    {
+      "id": 1,
+      "metodo": "server/discover",
+      "herramienta": null,
+      "argumentos": null,
+      "latencia_ms": 527.6,
+      "bytes_solicitud": 253,
+      "bytes_respuesta": 659,
+      "tokens": 240,
+      "estado": "ok"
+    },
+    {
+      "id": 2,
+      "metodo": "tools/list",
+      "herramienta": null,
+      "argumentos": null,
+      "latencia_ms": 1.17,
+      "bytes_solicitud": 248,
+      "bytes_respuesta": 2324,
+      "tokens": 691,
+      "estado": "ok"
+    },
+    {
+      "id": 3,
+      "metodo": "tools/call",
+      "herramienta": "puntos_usuario",
+      "argumentos": {
+        "usuario_id": "X99"
+      },
+      "latencia_ms": 2.36,
+      "bytes_solicitud": 305,
+      "bytes_respuesta": 342,
+      "tokens": 172,
+      "estado": "isError"
+    },
+    {
+      "id": 4,
+      "metodo": "tools/call",
+      "herramienta": "puntos_usuario",
+      "argumentos": {
+        "usuario_id": "V01"
+      },
+      "latencia_ms": 1.64,
+      "bytes_solicitud": 305,
+      "bytes_respuesta": 490,
+      "tokens": 212,
+      "estado": "ok"
+    },
+    {
+      "id": 5,
+      "metodo": "tools/call",
+      "herramienta": "rutas_del_dia",
+      "argumentos": {
+        "distrito": "Yanahuara"
+      },
+      "latencia_ms": 1.81,
+      "bytes_solicitud": 308,
+      "bytes_respuesta": 704,
+      "tokens": 267,
+      "estado": "ok"
+    },
+    {
+      "id": 6,
+      "metodo": "tools/call",
+      "herramienta": "registrar_solicitud",
+      "argumentos": {
+        "usuario_id": "V01",
+        "distrito": "Yanahuara",
+        "material": "PLASTICO",
+        "peso_kg": 5
+      },
+      "latencia_ms": 2.48,
+      "bytes_solicitud": 367,
+      "bytes_respuesta": 336,
+      "tokens": 189,
+      "estado": "ok"
+    }
+  ],
+  "tools_call": {
+    "cantidad": 4,
+    "latencia_min_ms": 1.64,
+    "latencia_max_ms": 2.48,
+    "latencia_promedio_ms": 2.07
+  },
+  "catalogo": {
+    "bytes_tools_list": 2324,
+    "tokens_completo": 574,
+    "tokens_por_herramienta": {
+      "puntos_usuario": 204,
+      "rutas_del_dia": 157,
+      "registrar_solicitud": 212
+    },
+    "tokens_compacto": 94,
+    "reduccion_pct": 83.6
+  }
+}
