@@ -1,0 +1,3 @@
+puntos_usuario(usuario_id:str) [lectura] Consulta los puntos acumulados, distrito y nivel de un vecino.
+rutas_del_dia(distrito:str="") [lectura] Lista rutas de recolección activas del día.
+registrar_solicitud(usuario_id:str, distrito:str, material:str, peso_kg:float) [escritura, requiere aprobación] Crea un archivo solicitudes/SOL-NN.md con una nueva solicitud de recojo.
