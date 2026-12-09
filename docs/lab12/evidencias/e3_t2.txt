@@ -1,0 +1,8 @@
+$ python -m pytest -q tests/test_puntos_mes.py   # tras T2
+FAILED tests/test_puntos_mes.py::test_puntos_de_un_mes_con_entregas - Asserti...
+FAILED tests/test_puntos_mes.py::test_entrega_repetida_con_peso_alterado_se_acredita_una_sola_vez
+FAILED tests/test_puntos_mes.py::test_reenvio_identico_no_duplica_pero_otra_entrega_si_suma
+FAILED tests/test_puntos_mes.py::test_solo_cuentan_entregas_del_usuario_del_mes_y_completadas
+FAILED tests/test_puntos_mes.py::test_bono_distrital_de_plastico_solo_en_d01
+FAILED tests/test_puntos_mes.py::test_material_inexistente - Failed: DID NOT ...
+6 failed, 11 passed in 0.18s

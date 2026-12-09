@@ -1,0 +1,47 @@
+{
+  "modulo": "borrador_ia.puntos_mes_v1",
+  "aprobadas": 7,
+  "total": 8,
+  "compuertas": [
+    {
+      "compuerta": "Dependencias aprobadas",
+      "aprobada": true,
+      "detalle": "3 importaciones aprobadas"
+    },
+    {
+      "compuerta": "Pruebas (HU)",
+      "aprobada": false,
+      "detalle": "5 pasan, 14 fallan"
+    },
+    {
+      "compuerta": "Cobertura",
+      "aprobada": true,
+      "detalle": "97 % (mínimo 85 %)"
+    },
+    {
+      "compuerta": "Cobertura de ramas",
+      "aprobada": true,
+      "detalle": "90 % (mínimo 80 %)"
+    },
+    {
+      "compuerta": "Ruff (estilo y errores)",
+      "aprobada": true,
+      "detalle": "0 hallazgo(s)"
+    },
+    {
+      "compuerta": "Bandit (seguridad)",
+      "aprobada": true,
+      "detalle": "sin hallazgos"
+    },
+    {
+      "compuerta": "Radon (complejidad)",
+      "aprobada": true,
+      "detalle": "máximo B (CC=8)"
+    },
+    {
+      "compuerta": "Secretos en el código",
+      "aprobada": true,
+      "detalle": "0 posible(s) secreto(s)"
+    }
+  ]
+}
