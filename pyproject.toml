@@ -13,4 +13,5 @@ max-complexity = 10
 
 [tool.ruff.lint.per-file-ignores]
 "tests/*" = ["S", "E501"]
+"evaluacion/pruebas/*" = ["S", "E501"]
 "calidad/*" = ["S603", "S607"]  # verificar.py lanza herramientas conocidas sin shell
