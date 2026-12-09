@@ -1,0 +1,7 @@
+integrante,tarea,con_ia,herramienta,minutos,iteraciones_ia,compuertas_primer_intento,defectos_en_revision,comprende_todo,notas
+Antony Condori,T-A,si,Claude Code,24,5,no,1,si,SINTETICO: ruff E501 en el primer intento; el revisor encontro distrito vacio sin prueba
+Antony Condori,T-B,no,,18,0,si,0,si,SINTETICO
+Bryan Sencia,T-A,no,,31,0,no,0,si,SINTETICO: cobertura de ramas 75 % en el primer intento
+Bryan Sencia,T-B,si,Claude Code,11,3,si,1,si,SINTETICO: limite 150 como Reciclador Activo (off-by-one) detectado en revision
+Diego Yauli,T-A,si,Claude Code,27,7,no,2,no,SINTETICO: la IA reimplemento la deduplicacion; no supo explicar un filtro
+Diego Yauli,T-B,no,,16,0,si,0,si,SINTETICO
