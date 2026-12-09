@@ -66,12 +66,12 @@ def puntos_del_mes(entregas, usuario_id: str, anio: int, mes: int, fabrica) -> R
     resumen = ResumenMes(usuario_id=usuario_id, periodo=f"{anio:04d}-{mes:02d}")
     saldo = SaldoVecinos()  # la regla "una vez por entrega" (ISSUE-01) vive solo en SaldoVecinos
     for e in _del_periodo(entregas, usuario_id, anio, mes):
-        puntos = _puntos_de(e, fabrica)
-        antes = len(saldo.solicitudes_acreditadas)
-        saldo.actualizar("solicitud_completada", {"id": e.id, "usuario": e.usuario, "puntos": puntos})
-        if len(saldo.solicitudes_acreditadas) == antes:
+        if e.id in saldo.solicitudes_acreditadas:
+            # Reenvío de una entrega ya acreditada: se ignora sin leer sus datos (pueden venir alterados).
             resumen.duplicadas_ignoradas += 1
             continue
+        puntos = _puntos_de(e, fabrica)
+        saldo.actualizar("solicitud_completada", {"id": e.id, "usuario": e.usuario, "puntos": puntos})
         resumen.entregas_acreditadas += 1
         resumen.por_material[e.material] = resumen.por_material.get(e.material, 0) + puntos
     resumen.puntos = saldo.saldos.get(usuario_id, 0)

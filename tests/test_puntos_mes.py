@@ -91,3 +91,15 @@ def test_peso_invalido(peso):
 def test_anio_no_entero():
     with pytest.raises(ValueError, match="anio"):
         calcular([], anio="2026")
+
+
+# Corrección de la revisión del PR (E4): un reenvío corrupto no debe impedir calcular el mes.
+def test_duplicado_con_datos_corruptos_se_ignora_sin_error():
+    r = calcular([entrega(501, date(2026, 11, 5), peso=2.0),
+                  entrega(501, date(2026, 11, 5), material="METAL", peso=math.nan)])
+    assert (r.puntos, r.entregas_acreditadas, r.duplicadas_ignoradas) == (30, 1, 1)
+
+
+def test_material_inexistente():
+    with pytest.raises(ValueError, match="METAL"):
+        calcular([entrega(1, date(2026, 11, 2), material="METAL")])
