@@ -345,3 +345,99 @@ Documentación: [delegación](agentes/delegacion.md), [observación](agentes/obs
 Validación: [resultado completo](agentes/validacion.txt). Las cuatro pruebas de PostgreSQL
 requieren configurar `ECORECICLA_POSTGRES_DSN`; sin servicio se omiten.
 La etiqueta `v1.0-agentes` identifica la entrega local; publicación y Aula Virtual son pasos aparte.
+
+
+## Servidor MCP (Lab 11)
+
+EcoRecicla AQP expone su dominio mediante un servidor MCP (`stdio`, especificación 2026-07-28)
+que reutiliza `src/solicitudes/` sin duplicar reglas. Decisión: [ADR-011](docs/architecture/adr/011-servidor-mcp.md).
+
+### Primitivas
+
+| Primitiva | Nombre | Control | ¿Escribe? |
+|---|---|---|---|
+| Herramienta | `puntos_usuario(usuario_id)` | Modelo | No |
+| Herramienta | `rutas_del_dia(distrito="")` | Modelo | No (máx. 20 rutas) |
+| Herramienta | `registrar_solicitud(usuario_id, distrito, material, peso_kg)` | Modelo + aprobación humana | Solo crea `solicitudes/SOL-NN.md` |
+| Recurso | `ecorecicla://materiales/puntos` | Aplicación | No |
+| Recurso | `ecorecicla://agents-md` | Aplicación | No |
+| Plantilla de recurso | `ecorecicla://adr/{numero}` | Aplicación | No |
+| Prompt | `reporte_distrital(distrito)` | Usuario | No |
+
+### Reproducción (E2–E7)
+
+```bash
+python -m venv .venv-mcp
+.venv-mcp/bin/python -m pip install -r requirements-lab11-e3.txt   # Windows: .venv-mcp\Scripts\python.exe
+# E2: descubrir y usar todas las primitivas por stdio
+python agentes/mcp/cliente/explorar.py
+# E3: 16 pruebas de contrato por stdio real (+ inspector: npx @modelcontextprotocol/inspector)
+python -m pytest -q agentes/mcp/pruebas/test_servidor_mcp.py
+# E4: agente Lab 10 vía MCP con aprobación humana y espía JSON-RPC
+python -m agentes.mcp.agente.ejecutar_e4
+# E5: VS Code/Copilot usa .vscode/mcp.json
+# E6: métricas, secuencia y catálogo compacto a partir de la traza de E4 (solo biblioteca estándar)
+python agentes/mcp/protocolo/traza_mcp.py
+# E7: auditoría estática R1–R6
+python agentes/mcp/seguridad/auditar.py agentes/mcp/servidor_mcp/ecorecicla_aqp_mcp.py \
+  agentes/mcp/seguridad/terceros/clima_mcp.py --json agentes/mcp/seguridad/hallazgos.json
+# Pruebas de E6 y E7
+python -m pytest -q agentes/mcp/pruebas/test_protocolo_seguridad.py
+```
+
+### Resultados clave
+
+| Entregable | Resultado |
+|---|---|
+| E2 | `puntos_usuario(V01)` → 165 puntos, Embajador EcoRecicla; `X99` → `isError: true` con formato e IDs válidos |
+| E3 | 16/16 pruebas de contrato aprobadas; catálogo verificado en MCP Inspector |
+| E4 | Autocorrección X99 → V01, aprobación humana y `SOL-01.md` (75 puntos estimados); 12 mensajes JSON-RPC trazados |
+| E5 | Copilot consultó puntos y rutas; no expuso el prompt ni completó la escritura (ver ADR-011) |
+| E6 | `tools/call` 2,07 ms promedio; catálogo 574 → 94 tokens (−83,6 %) — [análisis](agentes/mcp/protocolo/README.md), [secuencia](agentes/mcp/protocolo/secuencia_e4.mmd) |
+| E7 | Servidor propio 0 hallazgos; `clima_mcp.py` 7 (4 ALTA, 3 MEDIA), no registrado — [auditoría](agentes/mcp/seguridad/seguridad.md) |
+
+Documentación: [catálogo](agentes/mcp/diseno/catalogo-mcp.md), [inspector](agentes/mcp/pruebas/inspector.md),
+[bitácora](agentes/mcp/bitacora-ia.md), [ADR-011](docs/architecture/adr/011-servidor-mcp.md).
+Etiqueta de entrega: `v1.1-mcp`.
+
+
+## Desarrollo asistido por IA (Lab 12)
+
+**Asistente usado:** Claude Code (modo agente). Las reglas para cualquier asistente están en [AGENTS.md](AGENTS.md)
+(y [CLAUDE.md](CLAUDE.md) remite a él); el prompt del equipo está en `.github/prompts/implementar-tarea.prompt.md`
+(Copilot) y `.claude/commands/implementar-tarea.md` (Claude Code). Política: [ADR-012](docs/architecture/adr/012-uso-de-ia.md).
+
+**Historia:** HU-10 · *Calcular los puntos de un usuario en el mes*. Caso borde obligatorio: acreditación duplicada
+de la misma entrega. [spec](specs/hu-10-puntos-mes/spec.md) · [plan](specs/hu-10-puntos-mes/plan.md) ·
+[tareas](specs/hu-10-puntos-mes/tasks.md) · código [`puntos_mes.py`](src/solicitudes/puntos_mes.py) ·
+pruebas [`test_puntos_mes.py`](tests/test_puntos_mes.py).
+
+### Flujo seguido
+1. **E1** Contexto (`AGENTS.md`) y compuertas (`calidad/verificar.py`, CI `calidad.yml`), ejecutadas sobre el código actual.
+2. **E2** Spec con 6 escenarios Gherkin, plan que reutiliza `SaldoVecinos` y `calcular_puntos_distrito`, y 5 tareas.
+3. **E3** TDD por tareas: T1 en rojo (`ModuleNotFoundError`) → T2 11/17 → T3 15/17 → T4 17/17 y 7/7 compuertas.
+4. **E4** Revisión: la IA encontró un caso borde (un duplicado corrupto tumbaba el mes); se corrigió con prueba en rojo primero → 19/19.
+5. **E5** Mismo enunciado con un prompt vago a un agente sin contexto, pasado por las compuertas; compuerta nueva: cobertura de ramas.
+
+![Compuertas de la HU-10](docs/lab12/capturas/compuertas_hu10.png)
+
+El borrador sin revisar con su interfaz adaptada (v1) pasa **7 de 8** compuertas, pero falla 14 de 19 pruebas: suma
+entregas duplicadas y canceladas (reintroduce ISSUE-01 e ISSUE-02). Solo las pruebas escritas desde la spec lo detectan.
+
+### Resultado del experimento (E6)
+Con **datos sintéticos** (ilustrativos, no medidos; ver [experimento.md](docs/lab12/experimento.md) y
+[`calidad/experimento.csv`](calidad/experimento.csv)): con IA, T-A bajó de 31 a 25,5 min (mediana) y T-B de 17 a 11 min,
+pero hubo 4 defectos en revisión frente a 0 sin IA y en 1 de 3 tareas el autor no pudo explicar todo el código.
+
+### Reproducción
+```bash
+python -m pip install pytest pytest-cov ruff bandit radon import-linter jsonschema pillow
+python -m pytest -q tests/test_puntos_mes.py
+python calidad/verificar.py src.solicitudes.puntos_mes --pruebas tests/test_puntos_mes.py
+python calidad/verificar.py borrador_ia.puntos_mes_v1 --pruebas tests/test_puntos_mes.py   # borrador E5
+python docs/lab12/generar_figuras.py                                                       # figuras
+```
+
+Documentación: [sesión con la IA](docs/lab12/sesion-ia.md) · [revisión del PR](docs/lab12/revision-pr.md) ·
+[compuertas E5](docs/lab12/compuertas.md) · [bitácora](docs/lab12/bitacora-ia.md) · [evidencias](docs/lab12/evidencias/).
+Etiqueta de entrega: `v1.2-ia`.
