@@ -1,0 +1,13 @@
+$ python -m pytest -q tests/test_puntos_mes.py   # tras T4
+17 passed in 0.05s
+
+$ python calidad/verificar.py src.solicitudes.puntos_mes --pruebas tests/test_puntos_mes.py
+Compuertas de calidad · src.solicitudes.puntos_mes
+  [PASA] Dependencias aprobadas   6 importaciones aprobadas
+  [PASA] Pruebas (HU)             17 pasan, 0 fallan
+  [PASA] Cobertura                98 % (mínimo 85 %)
+  [PASA] Ruff (estilo y errores)  0 hallazgo(s)
+  [PASA] Bandit (seguridad)       sin hallazgos
+  [PASA] Radon (complejidad)      máximo B (CC=8)
+  [PASA] Secretos en el código    0 posible(s) secreto(s)
+  Resultado: 7/7 compuertas aprobadas

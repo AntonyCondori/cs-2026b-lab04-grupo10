@@ -1,0 +1,10 @@
+src/solicitudes/puntos_mes.py
+    F 33:0 _validar_parametros - B (8)
+    F 48:0 _del_periodo - B (6)
+    F 42:0 _validar_peso - A (5)
+    F 63:0 puntos_del_mes - A (3)
+    F 57:0 _puntos_de - A (1)
+    C 13:0 Entrega - A (1)
+    C 24:0 ResumenMes - A (1)
+borrador_ia/puntos_mes_v0.py
+    F 4:0 calcular_puntos_mes - B (8)

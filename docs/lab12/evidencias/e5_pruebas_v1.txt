@@ -1,0 +1,15 @@
+FAILED tests/test_puntos_mes.py::test_puntos_de_un_mes_con_entregas
+FAILED tests/test_puntos_mes.py::test_entrega_repetida_con_peso_alterado_se_acredita_una_sola_vez
+FAILED tests/test_puntos_mes.py::test_reenvio_identico_no_duplica_pero_otra_entrega_si_suma
+FAILED tests/test_puntos_mes.py::test_solo_cuentan_entregas_del_usuario_del_mes_y_completadas
+FAILED tests/test_puntos_mes.py::test_parametros_invalidos[X99-11-usuario]
+FAILED tests/test_puntos_mes.py::test_parametros_invalidos[v1-11-usuario]
+FAILED tests/test_puntos_mes.py::test_parametros_invalidos[V001-11-usuario]
+FAILED tests/test_puntos_mes.py::test_peso_invalido[0]
+FAILED tests/test_puntos_mes.py::test_peso_invalido[-1.0]
+FAILED tests/test_puntos_mes.py::test_peso_invalido[nan]
+FAILED tests/test_puntos_mes.py::test_peso_invalido[inf]
+FAILED tests/test_puntos_mes.py::test_peso_invalido[True]
+FAILED tests/test_puntos_mes.py::test_anio_no_entero
+FAILED tests/test_puntos_mes.py::test_duplicado_con_datos_corruptos_se_ignora_sin_error
+14 failed, 5 passed in 0.23s

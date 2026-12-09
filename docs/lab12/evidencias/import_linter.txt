@@ -1,0 +1,3 @@
+FF-02 Logica sin dependencias de externos KEPT
+
+Contracts: 2 kept, 0 broken.

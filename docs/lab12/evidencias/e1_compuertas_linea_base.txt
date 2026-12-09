@@ -1,0 +1,30 @@
+Compuertas de calidad · src.solicitudes.operaciones_lab10
+  [PASA] Dependencias aprobadas   1 importaciones aprobadas
+  [PASA] Pruebas (HU)             3 pasan, 0 fallan
+  [PASA] Cobertura                100 % (mínimo 85 %)
+  [PASA] Ruff (estilo y errores)  0 hallazgo(s)
+  [PASA] Bandit (seguridad)       sin hallazgos
+  [PASA] Radon (complejidad)      máximo A (CC=3)
+  [PASA] Secretos en el código    0 posible(s) secreto(s)
+  Resultado: 7/7 compuertas aprobadas
+exit=0
+Compuertas de calidad · src.solicitudes.servicio
+  [PASA] Dependencias aprobadas   1 importaciones aprobadas
+  [PASA] Pruebas (HU)             33 pasan, 0 fallan
+  [PASA] Cobertura                95 % (mínimo 85 %)
+  [PASA] Ruff (estilo y errores)  0 hallazgo(s)
+  [PASA] Bandit (seguridad)       sin hallazgos
+  [PASA] Radon (complejidad)      máximo B (CC=6)
+  [PASA] Secretos en el código    0 posible(s) secreto(s)
+  Resultado: 7/7 compuertas aprobadas
+exit=0
+Compuertas de calidad · src.solicitudes.repositorio_postgres
+  [PASA] Dependencias aprobadas   3 importaciones aprobadas
+  [FALLA] Pruebas (HU)             0 pasan, 0 fallan
+  [FALLA] Cobertura                0 % (mínimo 85 %)
+  [PASA] Ruff (estilo y errores)  0 hallazgo(s)
+  [PASA] Bandit (seguridad)       sin hallazgos
+  [PASA] Radon (complejidad)      máximo A (CC=4)
+  [PASA] Secretos en el código    0 posible(s) secreto(s)
+  Resultado: 5/7 compuertas aprobadas
+exit=1

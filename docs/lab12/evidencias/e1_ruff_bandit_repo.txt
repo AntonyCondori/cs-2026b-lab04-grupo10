@@ -1,0 +1,7 @@
+$ ruff check src agentes/mcp --statistics
+25	E501	line-too-long
+ 1	C901	complex-structure
+ 1	S603	subprocess-without-shell-equals-true
+Found 27 errors.
+$ bandit -q -r src agentes/mcp/servidor_mcp
+bandit total: 0 {}

@@ -1,0 +1,36 @@
+$ python calidad/verificar.py borrador_ia.puntos_mes_v0 --pruebas tests/test_puntos_mes.py
+Compuertas de calidad · borrador_ia.puntos_mes_v0
+  [PASA] Dependencias aprobadas   1 importaciones aprobadas
+  [FALLA] Pruebas (HU)             0 pasan, 19 fallan
+  [FALLA] Cobertura                14 % (mínimo 85 %)
+  [FALLA] Cobertura de ramas       0 % (mínimo 80 %)
+  [PASA] Ruff (estilo y errores)  0 hallazgo(s)
+  [PASA] Bandit (seguridad)       sin hallazgos
+  [PASA] Radon (complejidad)      máximo B (CC=8)
+  [PASA] Secretos en el código    0 posible(s) secreto(s)
+  Resultado: 5/8 compuertas aprobadas
+
+$ python calidad/verificar.py borrador_ia.puntos_mes_v1 --pruebas tests/test_puntos_mes.py
+Compuertas de calidad · borrador_ia.puntos_mes_v1
+  [PASA] Dependencias aprobadas   3 importaciones aprobadas
+  [FALLA] Pruebas (HU)             5 pasan, 14 fallan
+  [PASA] Cobertura                97 % (mínimo 85 %)
+  [PASA] Cobertura de ramas       90 % (mínimo 80 %)
+  [PASA] Ruff (estilo y errores)  0 hallazgo(s)
+  [PASA] Bandit (seguridad)       sin hallazgos
+  [PASA] Radon (complejidad)      máximo B (CC=8)
+  [PASA] Secretos en el código    0 posible(s) secreto(s)
+  Resultado: 7/8 compuertas aprobadas
+
+$ python calidad/verificar.py src.solicitudes.puntos_mes --pruebas tests/test_puntos_mes.py
+Compuertas de calidad · src.solicitudes.puntos_mes
+  [PASA] Dependencias aprobadas   6 importaciones aprobadas
+  [PASA] Pruebas (HU)             19 pasan, 0 fallan
+  [PASA] Cobertura                100 % (mínimo 85 %)
+  [PASA] Cobertura de ramas       100 % (mínimo 80 %)
+  [PASA] Ruff (estilo y errores)  0 hallazgo(s)
+  [PASA] Bandit (seguridad)       sin hallazgos
+  [PASA] Radon (complejidad)      máximo B (CC=8)
+  [PASA] Secretos en el código    0 posible(s) secreto(s)
+  Resultado: 8/8 compuertas aprobadas
+

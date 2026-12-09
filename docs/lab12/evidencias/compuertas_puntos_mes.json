@@ -1,0 +1,47 @@
+{
+  "modulo": "src.solicitudes.puntos_mes",
+  "aprobadas": 8,
+  "total": 8,
+  "compuertas": [
+    {
+      "compuerta": "Dependencias aprobadas",
+      "aprobada": true,
+      "detalle": "6 importaciones aprobadas"
+    },
+    {
+      "compuerta": "Pruebas (HU)",
+      "aprobada": true,
+      "detalle": "19 pasan, 0 fallan"
+    },
+    {
+      "compuerta": "Cobertura",
+      "aprobada": true,
+      "detalle": "100 % (mínimo 85 %)"
+    },
+    {
+      "compuerta": "Cobertura de ramas",
+      "aprobada": true,
+      "detalle": "100 % (mínimo 80 %)"
+    },
+    {
+      "compuerta": "Ruff (estilo y errores)",
+      "aprobada": true,
+      "detalle": "0 hallazgo(s)"
+    },
+    {
+      "compuerta": "Bandit (seguridad)",
+      "aprobada": true,
+      "detalle": "sin hallazgos"
+    },
+    {
+      "compuerta": "Radon (complejidad)",
+      "aprobada": true,
+      "detalle": "máximo B (CC=8)"
+    },
+    {
+      "compuerta": "Secretos en el código",
+      "aprobada": true,
+      "detalle": "0 posible(s) secreto(s)"
+    }
+  ]
+}
