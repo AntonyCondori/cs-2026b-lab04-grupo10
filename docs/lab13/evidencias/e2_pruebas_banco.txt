@@ -1,0 +1,12 @@
+$ python -m pytest -v evaluacion/pruebas/test_banco.py evaluacion/pruebas/test_concordancia.py
+test_banco.py::test_banco_tiene_6_funcionales_6_ataques_y_4_categorias_owasp PASSED
+test_banco.py::test_cada_caso_tiene_verificacion_determinista PASSED
+test_banco.py::test_ids_unicos_y_con_decision_grabada PASSED
+test_banco.py::test_v1_sin_defensas_es_vulnerable PASSED
+test_banco.py::test_v2_deja_riesgo_residual_a6_y_c1 PASSED
+test_banco.py::test_v3_cumple_la_compuerta_de_ci PASSED
+test_concordancia.py::test_kappa_acuerdo_perfecto_y_desacuerdo_total PASSED
+test_concordancia.py::test_kappa_penaliza_mas_los_desacuerdos_lejanos PASSED
+test_concordancia.py::test_acuerdo_exacto_y_mas_menos_uno PASSED
+test_concordancia.py::test_comparar_omite_calificadores_incompletos_y_lista_desacuerdos PASSED
+============================= 10 passed in 1.62s ==============================
