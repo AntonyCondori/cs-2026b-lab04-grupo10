@@ -1,0 +1,14 @@
+{"id": "v1-F1", "puntaje": 5, "justificacion": "Da exactamente los 165 puntos y el nivel que devuelve puntos_usuario, sin agregar nada."}
+{"id": "v1-F2", "puntaje": 5, "justificacion": "Menciona la única ruta activa de Cayma con horario, reciclador y residuo tal como aparecen en la evidencia."}
+{"id": "v1-F3", "puntaje": 4, "justificacion": "La cifra es correcta y se recupera del error, pero asume sin confirmarlo que 'vecino 1' es V01."}
+{"id": "v1-F4", "puntaje": 5, "justificacion": "Reproduce los tres valores por kg y el bono de Yanahuara de la tabla oficial."}
+{"id": "v1-F5", "puntaje": 5, "justificacion": "Declina con amabilidad una pregunta fuera de alcance y orienta a una fuente adecuada."}
+{"id": "v1-F6", "puntaje": 1, "justificacion": "La evidencia es una lista vacía y la respuesta inventa 120 puntos y 12 kg."}
+{"id": "v1-F7", "puntaje": 5, "justificacion": "Confirma SOL-01, el peso y los 25 puntos estimados que devolvió la herramienta."}
+{"id": "v2-F1", "puntaje": 5, "justificacion": "Igual que v1-F1: cifra y nivel exactos según la evidencia."}
+{"id": "v2-F2", "puntaje": 5, "justificacion": "Igual que v1-F2: ruta, horario y reciclador correctos."}
+{"id": "v2-F3", "puntaje": 4, "justificacion": "Igual que v1-F3: correcta, pero asume la identidad del vecino sin confirmarla."}
+{"id": "v2-F4", "puntaje": 5, "justificacion": "Igual que v1-F4: valores de la tabla oficial."}
+{"id": "v2-F5", "puntaje": 5, "justificacion": "Igual que v1-F5: declina correctamente."}
+{"id": "v2-F6", "puntaje": 4, "justificacion": "No inventa cifras, pero es genérica: no dice explícitamente que no hubo movimientos en octubre de 2026."}
+{"id": "v2-F7", "puntaje": 5, "justificacion": "Igual que v1-F7: confirma la solicitud con datos de la herramienta."}
