@@ -1,0 +1,5 @@
+$ python -m pytest -q   # suite completa (regresión Labs 04-13)
+237 passed, 4 skipped in 25.02s
+$ ruff check evaluacion && bandit -q -r evaluacion -x evaluacion/pruebas
+All checks passed!
+(bandit: sin hallazgos)
